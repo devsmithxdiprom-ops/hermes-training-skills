@@ -1,6 +1,24 @@
 # Hermes Training Skills
 
-ชุดฝึก Hermes Day 1 สำหรับทีมผู้สอน เก็บสำเนา Skill ทั้งสองชุดจาก Hermes-Demo รุ่น 873a8b7 โดยใช้ลิงก์ติดตั้งเดิมของ Cloudflare
+เลือกติดตั้งเฉพาะ Skill ที่ใช้ในชั้นเรียน Hermes Day 1 เปิด Terminal บนเครื่องที่ใช้ Hermes Desktop แล้วรันคำสั่งตามบทบาทของคุณ
+
+ใน Hermes Desktop 1.0.8 ปุ่ม **Install from Git** อยู่ในแท็บ Plugins และไม่พบ Skill ใน repo นี้เมื่อทดสอบ ส่วนช่อง **Search skills** ค้นหาด้วยลิงก์ GitHub ของ Skill ไม่เจอ
+
+## ผู้เรียน
+
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/submit-report --yes
+
+เปิดแชตใหม่ใน Hermes Desktop แล้วพิมพ์ `/submit-report` เตรียมรหัสกลุ่มที่ได้รับจากผู้สอนสำหรับส่งรายงาน
+
+## ผู้สอน
+
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/water-demo --yes
+
+เปิดแชตใหม่ใน Hermes Desktop แล้วพิมพ์ `/water-demo` เพื่อสร้างร่างจากข้อมูลสมมติใน `01_water_runs.csv` หากซ้อมให้พิมพ์ `ยกเลิก` หากต้องการส่งขึ้น Dashboard ให้ตั้งค่าสิทธิ์ส่งผลบนเครื่องผู้สอนก่อน ตรวจร่างแล้วพิมพ์ `ยืนยัน`
+
+## ลิงก์ติดตั้งเดิมผ่าน Cloudflare
+
+หากติดตั้งจาก GitHub แล้ว ให้ข้ามส่วนนี้
 
 | ผู้ใช้ | Skill | ติดตั้ง |
 | --- | --- | --- |
@@ -10,8 +28,6 @@
 ผู้เรียนติดตั้งผ่าน Terminal ก่อนเปิดแชตใหม่
 
     hermes skills install https://hermes-water-demo.devsmithxdiprom.workers.dev/skills/submit-report/SKILL.md --yes
-
-การสาธิตใช้ข้อมูลสมมติใน water-demo/01_water_runs.csv ต้องตั้งค่าสิทธิ์ส่งผลแยกบนเครื่องผู้สอน ตรวจร่างก่อนพิมพ์ ยืนยัน หากซ้อมให้พิมพ์ ยกเลิก
 
 ## การดูแลรุ่น
 
