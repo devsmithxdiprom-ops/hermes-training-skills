@@ -81,21 +81,26 @@ def main():
             print(l["lot"], l["source"], l["produced_kg"], l["rejected_kg"], sep=" | ")
         return
     if args == ["check"]:
-        lots = request("GET", "/api/lots")["lots"]
+        snapshot = request("GET", "/api/lots")
+        lots = snapshot["lots"]
+        limit = snapshot.get("reject_limit_pct")
+        if limit is not None:
+            print(f"เกณฑ์โรงงาน: ของเสียเกิน {limit}% ของยอดผลิตแต่ละล็อต")
         rate = lambda l: l["rejected_kg"] / l["produced_kg"]
         print("ล็อต | แหล่งกล้วย | ผลิต (กก.) | เสีย (กก.) | อัตราของเสีย | สถานะ")
         flagged = []
         for l in lots:
             others = [o for o in lots if o is not l]
             base = sum(o["rejected_kg"] for o in others) / sum(o["produced_kg"] for o in others) if others else 0
-            odd = others and rate(l) >= 2 * base
+            odd = (l["rejected_kg"] * 100 > limit * l["produced_kg"]
+                   if limit is not None else others and rate(l) >= 2 * base)
             if odd:
                 flagged.append(f"{l['lot']} เสีย {rate(l):.1%} เทียบล็อตอื่นรวม {base:.1%}")
             print(l["lot"], l["source"], f"{l['produced_kg']:,}", f"{l['rejected_kg']:,}", f"{rate(l):.1%}", l["status"], sep=" | ")
         print("ผิดปกติ: " + ("; ".join(flagged) if flagged else "ไม่มี"))
         return
     if len(args) in (3, 4) and args[0] == "alert" and (len(args) == 3 or args[3] == "--hold"):
-        if not re.fullmatch(r"[A-D]|[กขค][1-9][0-9]?", args[1]):
+        if not re.fullmatch(r"[A-D]|P[0-9]{1,12}|[กขค][1-9][0-9]?", args[1]):
             raise SystemExit("ตรวจชื่อล็อต")
         result = request("POST", "/api/alert", {"lot": args[1], "message": args[2], "hold": len(args) == 4})
         if result.get("receipt") and (BASE / "decision-key").is_file():

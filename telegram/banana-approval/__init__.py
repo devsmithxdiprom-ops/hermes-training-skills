@@ -7,7 +7,7 @@ from pathlib import Path
 
 BASE = Path.home() / ".config/hermes-banana-demo"
 HOST = "hermes-banana-demo.devsmithxdiprom.workers.dev"
-COMMAND = re.compile(r"(อนุมัติ|ปฏิเสธ)กักล็อต\s*([A-Da-d]|[กขค][1-9][0-9]?)")
+COMMAND = re.compile(r"(อนุมัติ|ปฏิเสธ)กักล็อต\s*([A-Da-d]|[Pp][0-9]{1,12}|[กขค][1-9][0-9]?)")
 
 
 def decide(lot, action):

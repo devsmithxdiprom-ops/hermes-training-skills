@@ -1,0 +1,1518 @@
+{
+ "lots": [
+  {
+   "lot": "A",
+   "made": "2026-12-15",
+   "source": "สวน ก",
+   "produced_kg": 800,
+   "rejected_kg": 30,
+   "status": "ปกติ"
+  },
+  {
+   "lot": "B",
+   "made": "2026-12-16",
+   "source": "สวน ก",
+   "produced_kg": 700,
+   "rejected_kg": 28,
+   "status": "ปกติ"
+  },
+  {
+   "lot": "C",
+   "made": "2026-12-17",
+   "source": "สวน ข",
+   "produced_kg": 500,
+   "rejected_kg": 22,
+   "status": "ปกติ"
+  }
+ ],
+ "inventory": [
+  {
+   "id": "raw",
+   "name": "กล้วยสด",
+   "qty": 400,
+   "unit": "กก.",
+   "min_qty": 300
+  },
+  {
+   "id": "pack",
+   "name": "ถุงบรรจุ",
+   "qty": 500,
+   "unit": "ใบ",
+   "min_qty": 100
+  },
+  {
+   "id": "fg",
+   "name": "กล้วยตากพร้อมขาย",
+   "qty": 200,
+   "unit": "กก.",
+   "min_qty": 150
+  }
+ ],
+ "machines": [
+  {
+   "id": 1,
+   "name": "เครื่องอบ 1",
+   "temp": 70,
+   "status": "ปกติ"
+  },
+  {
+   "id": 2,
+   "name": "เครื่องอบ 2",
+   "temp": 72,
+   "status": "ปกติ"
+  },
+  {
+   "id": 3,
+   "name": "เครื่องอบ 3",
+   "temp": 70,
+   "status": "ปกติ"
+  }
+ ],
+ "orders": [],
+ "simulation": {
+  "running": false,
+  "step": 0
+ },
+ "history": [
+  {
+   "day": "2026-11-21",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 443,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-21",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 427,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-11-21",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 380,
+   "rejected_kg": 25
+  },
+  {
+   "day": "2026-11-21",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 459,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-11-21",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 484,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-11-21",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 420,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 444,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 426,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 550,
+   "rejected_kg": 35
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 428,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 485,
+   "rejected_kg": 22
+  },
+  {
+   "day": "2026-11-22",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 419,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 473,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 453,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 545,
+   "rejected_kg": 34
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 457,
+   "rejected_kg": 31
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 510,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-11-23",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 418,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 474,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 452,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 405,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 458,
+   "rejected_kg": 33
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 511,
+   "rejected_kg": 21
+  },
+  {
+   "day": "2026-11-24",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 449,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 471,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 423,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 547,
+   "rejected_kg": 38
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 455,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 480,
+   "rejected_kg": 22
+  },
+  {
+   "day": "2026-11-25",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 448,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 472,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 454,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 546,
+   "rejected_kg": 36
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 456,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 481,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-11-26",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 447,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 512,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 401,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 402,
+   "rejected_kg": 25
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 533,
+   "rejected_kg": 34
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 549,
+   "rejected_kg": 21
+  },
+  {
+   "day": "2026-11-27",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 537,
+   "rejected_kg": 21
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 513,
+   "rejected_kg": 19
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 400,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 401,
+   "rejected_kg": 24
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 534,
+   "rejected_kg": 36
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 550,
+   "rejected_kg": 23
+  },
+  {
+   "day": "2026-11-28",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 397,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 542,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 403,
+   "rejected_kg": 11
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 404,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 531,
+   "rejected_kg": 32
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 380,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-11-29",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 396,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 543,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 402,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 403,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 532,
+   "rejected_kg": 34
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 381,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-11-30",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 395,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 540,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 429,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 430,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 390,
+   "rejected_kg": 25
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 406,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-01",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 394,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 541,
+   "rejected_kg": 19
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 428,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 429,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 530,
+   "rejected_kg": 36
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 407,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-02",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 393,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 538,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 399,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 400,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 388,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 408,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-03",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 392,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 539,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 398,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 431,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 389,
+   "rejected_kg": 24
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 409,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-04",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 423,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 397,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 548,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 426,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 509,
+   "rejected_kg": 32
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 434,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-05",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 513,
+   "rejected_kg": 19
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 537,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 547,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 425,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 510,
+   "rejected_kg": 33
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 403,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-06",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 512,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 395,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 518,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 428,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 507,
+   "rejected_kg": 34
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 404,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-07",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 543,
+   "rejected_kg": 23
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 396,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 549,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 427,
+   "rejected_kg": 30
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 508,
+   "rejected_kg": 36
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 405,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-08",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 542,
+   "rejected_kg": 22
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 393,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 544,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 454,
+   "rejected_kg": 30
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 505,
+   "rejected_kg": 30
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 430,
+   "rejected_kg": 19
+  },
+  {
+   "day": "2026-12-09",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 541,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 394,
+   "rejected_kg": 11
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 543,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 453,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 506,
+   "rejected_kg": 33
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 431,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-10",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 540,
+   "rejected_kg": 24
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 423,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 546,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 456,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 535,
+   "rejected_kg": 37
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 432,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-11",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 539,
+   "rejected_kg": 24
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 392,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 545,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 455,
+   "rejected_kg": 32
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 536,
+   "rejected_kg": 32
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 433,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-12",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 538,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 463,
+   "rejected_kg": 12
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 407,
+   "rejected_kg": 11
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 397,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 442,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 415,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-13",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 489,
+   "rejected_kg": 22
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 464,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 438,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 396,
+   "rejected_kg": 24
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 411,
+   "rejected_kg": 27
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 416,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-14",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 488,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 461,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 409,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 538,
+   "rejected_kg": 33
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 440,
+   "rejected_kg": 30
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 417,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-15",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 487,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 462,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 408,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 537,
+   "rejected_kg": 38
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 441,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 386,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-16",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 486,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 459,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 435,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 393,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 438,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 411,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-17",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 517,
+   "rejected_kg": 21
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 460,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 434,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 392,
+   "rejected_kg": 25
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 439,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 412,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-18",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 516,
+   "rejected_kg": 20
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 489,
+   "rejected_kg": 16
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 437,
+   "rejected_kg": 14
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 395,
+   "rejected_kg": 25
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 436,
+   "rejected_kg": 29
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 413,
+   "rejected_kg": 17
+  },
+  {
+   "day": "2026-12-19",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 515,
+   "rejected_kg": 18
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 1,
+   "shift": "เช้า",
+   "source": "สวน ก",
+   "produced_kg": 490,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 1,
+   "shift": "บ่าย",
+   "source": "สวน ข",
+   "produced_kg": 436,
+   "rejected_kg": 13
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 2,
+   "shift": "เช้า",
+   "source": "สวน ข",
+   "produced_kg": 394,
+   "rejected_kg": 28
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 2,
+   "shift": "บ่าย",
+   "source": "สวน ค",
+   "produced_kg": 437,
+   "rejected_kg": 26
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 3,
+   "shift": "เช้า",
+   "source": "สวน ค",
+   "produced_kg": 414,
+   "rejected_kg": 15
+  },
+  {
+   "day": "2026-12-20",
+   "machine": 3,
+   "shift": "บ่าย",
+   "source": "สวน ก",
+   "produced_kg": 514,
+   "rejected_kg": 23
+  }
+ ]
+}

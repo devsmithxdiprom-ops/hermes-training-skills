@@ -20,8 +20,12 @@
 
     hermes skills install devsmithxdiprom-ops/hermes-training-skills/banana-watch --yes
     hermes skills install devsmithxdiprom-ops/hermes-training-skills/banana-demo --yes
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/factory-analyze --yes
 
 ตั้งค่าสิทธิ์ด้วยคำสั่งที่ได้รับแยกจากผู้จัดอบรม เปิด Gateway และแชตใหม่ใน Hermes Desktop พิมพ์ “เริ่มเฝ้าฐานข้อมูลบ้านกล้วยทอง” ตรวจสถานะใน Routines เมื่อจบกิจกรรมพิมพ์ “หยุดเฝ้าฐานข้อมูลบ้านกล้วยทอง” หากต้องการดูรายงานทันที ใช้ `/banana-demo` ตรวจร่างก่อนพิมพ์ `ยืนยัน` หรือ `ยกเลิก`
+
+- `factory-analyze` (`/factory-analyze`): อ่านข้อมูลโรงงานจำลองแบบ **อ่านอย่างเดียว** จาก `/api/factory` วิเคราะห์ประวัติย้อนหลัง 30 วันและเสนอสิ่งที่ควรตรวจตาม SOP สมมติ รองรับไฟล์ตัวอย่างออฟไลน์ใน `factory-analyze/tests/fixtures/` (`baseline.json`, `mid.json`, `incident.json`)
+- ในเดโมโรงงาน `banana-watch` และปลั๊กอิน `banana-approval` ใช้เกณฑ์ของเสียเกิน 8% ต่อหนึ่งล็อตและรองรับล็อต `P<n>` ส่วนรอบห้องเรียนใช้เกณฑ์เทียบกับล็อตอื่นตามที่สคริปต์กำหนด
 
 ผู้เรียนเปิดหน้าเข้าร่วมกิจกรรมด้วยรหัสกลุ่มที่ได้รับจากผู้สอน ไม่ต้องติดตั้ง Skill ทั้งสองตัว
 
