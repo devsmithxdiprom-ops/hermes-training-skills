@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 import secrets
+import ssl
+import subprocess
 import sys
 import time
 
@@ -14,18 +16,49 @@ TEAMS = {1: "โรงงานพลาสติก", 2: "โรงงานแ
 FIELDS = ("name", "finding", "check", "next")
 
 
-def post(path, payload):
+def post_python(path, body):
     conn = http.client.HTTPSConnection(HOST, timeout=20)
     try:
-        conn.request("POST", path, json.dumps(payload, ensure_ascii=False).encode(),
-                     {"Content-Type": "application/json; charset=utf-8"})
+        conn.request("POST", path, body, {"Content-Type": "application/json; charset=utf-8"})
         response = conn.getresponse()
-        data = json.loads(response.read() or b"{}")
-        if response.status != 200:
-            raise SystemExit(f"HTTP {response.status} " + data.get("error", "ส่งไม่สำเร็จ"))
-        return data
+        return response.status, response.read()
     finally:
         conn.close()
+
+
+def post_curl(path, body):
+    """Fallback when Python rejects the certificate but the OS trust store (used by curl) accepts it,
+    e.g. a school network or antivirus that inspects HTTPS. Verification stays on; nothing is retried
+    after a request was sent, because the TLS handshake fails before any data leaves the machine."""
+    base = ["curl", "-sS", "--max-time", "20", "-X", "POST", "-H", "Content-Type: application/json; charset=utf-8",
+            "--data-binary", "@-", "-w", "\n%{http_code}", "https://" + HOST + path]
+    tries = [base[:1] + ["--ssl-revoke-best-effort"] + base[1:], base] if sys.platform == "win32" else [base]
+    for cmd in tries:
+        try:
+            run = subprocess.run(cmd, input=body, capture_output=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            break
+        if run.returncode == 2 and cmd is not tries[-1]:
+            continue  # this curl does not know --ssl-revoke-best-effort
+        if run.returncode != 0:
+            break
+        raw, _, code = run.stdout.rpartition(b"\n")
+        if code.strip().isdigit():
+            return int(code), raw
+        break
+    raise SystemExit("SSLCertVerificationError เครื่องนี้ไม่เชื่อใบรับรอง HTTPS ของเว็บส่งผล แจ้งผู้สอน หรือส่งผ่านหน้าเว็บแทน")
+
+
+def post(path, payload):
+    body = json.dumps(payload, ensure_ascii=False).encode()
+    try:
+        status, raw = post_python(path, body)
+    except ssl.SSLCertVerificationError:
+        status, raw = post_curl(path, body)
+    data = json.loads(raw or b"{}")
+    if status != 200:
+        raise SystemExit(f"HTTP {status} " + data.get("error", "ส่งไม่สำเร็จ"))
+    return data
 
 
 def draft(room):
