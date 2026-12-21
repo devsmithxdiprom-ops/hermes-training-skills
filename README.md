@@ -40,6 +40,17 @@
 
 เก็บ API key และ Bot Token ไว้บนเครื่องผู้สอน ห้ามวางลงในแชตหรือส่งให้ผู้เรียน
 
+## โหมดฝึกและโจทย์ปฏิบัติ · Factory Lab (Windows / Mac)
+
+ใช้ร่วมกับโปรแกรมจำลองโรงงานในเครื่อง (`127.0.0.1:8765`, Python 3 stdlib ไม่ต้องติดตั้งแพ็กเกจเพิ่ม) ที่แจกในชุด ZIP ของผู้เรียน
+
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/factory-lab-practice --yes
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/factory-lab-connect --yes
+
+- **`factory-lab-practice`** (`/factory-lab-practice`): ใช้กับ **Guided Workshop (โหมดฝึก · โรงงานบ้านกล้วยทอง)** อ่านข้อมูลและตรวจของเสียย้อนหลัง 30 วัน รวมถึงแจ้งเตือนขอกักล็อตเมื่อของเสียเกิน 8%
+- **`factory-lab-connect`** (`/factory-lab-connect`): ใช้กับ **Assignment A/B/C** (สยามพลาสติก / พิษณุโลกฟู้ดโปรดักส์ / นอร์ทเทิร์นเฟอร์นิเจอร์) เป็น **ท่อเชื่อม API อย่างเดียว** ไม่มีเฉลย เกณฑ์แจ้งเตือน หรือข้อสรุปสำเร็จรูป เพื่อให้ผู้เรียนออกแบบ Prompt และกฎตาม SOP เอง
+- **`telegram/lab-approval`**: ปลั๊กอินรับคำสั่งอนุมัติ/ปฏิเสธผ่าน Telegram DM (`กักล็อต` / `สั่งซื้อ` / `ปรับแผน` / `แจ้งซ่อม`) โดยใช้ `decision-key` และ `telegram-owner` แยกจาก `api-key` — **ต้องรันบนเครื่องเดียวกับที่รัน local Factory Lab และ skill** (ไฟล์ `pending-*` เก็บใน `~/.config/hermes-factory-lab/`) หากเครื่องผู้เรียนไม่ได้จับคู่ Telegram ให้ใช้ปุ่มสำรอง **อนุมัติ / ปฏิเสธ** บนหน้าเว็บโรงงานได้ทันที
+
 ## ลิงก์ติดตั้งเดิมผ่าน Cloudflare
 
 หากติดตั้งจาก GitHub แล้ว ให้ข้ามส่วนนี้

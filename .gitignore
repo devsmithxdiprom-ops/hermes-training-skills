@@ -20,3 +20,9 @@
 !/factory-analyze/tests/fixtures/baseline.json
 !/factory-analyze/tests/fixtures/mid.json
 !/factory-analyze/tests/fixtures/incident.json
+!/factory-lab-practice/SKILL.md
+!/factory-lab-practice/scripts/lab_practice.py
+!/factory-lab-connect/SKILL.md
+!/factory-lab-connect/scripts/lab_connect.py
+!/telegram/lab-approval/__init__.py
+!/telegram/lab-approval/plugin.yaml

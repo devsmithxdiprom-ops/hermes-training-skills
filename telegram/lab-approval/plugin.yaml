@@ -1,0 +1,6 @@
+name: lab-approval
+version: 1.0.0
+description: "Handle explicit Thai Factory Lab approval decisions (hold lot, purchase, plan change, repair) from the instructor's Telegram DM."
+entry: __init__.py
+provides_hooks:
+  - post_gateway_admission
