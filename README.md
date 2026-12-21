@@ -1,6 +1,6 @@
 # Hermes Training Skills
 
-เลือกติดตั้งเฉพาะ Skill ที่ใช้ในชั้นเรียน Hermes Day 1 เปิด Terminal บนเครื่องที่ใช้ Hermes Desktop แล้วรันคำสั่งตามบทบาทของคุณ
+เลือกติดตั้งเฉพาะ Skill ที่ใช้ในชั้นเรียน Hermes Day 1 และ Day 2 เปิด Terminal บนเครื่องที่ใช้ Hermes Desktop แล้วรันคำสั่งตามบทบาทของคุณ
 
 ใน Hermes Desktop 1.0.8 ปุ่ม **Install from Git** อยู่ในแท็บ Plugins และไม่พบ Skill ใน repo นี้เมื่อทดสอบ ส่วนช่อง **Search skills** ค้นหาด้วยลิงก์ GitHub ของ Skill ไม่เจอ
 
@@ -15,6 +15,15 @@
     hermes skills install devsmithxdiprom-ops/hermes-training-skills/water-demo --yes
 
 เปิดแชตใหม่ใน Hermes Desktop แล้วพิมพ์ `/water-demo` เพื่อสร้างร่างจากข้อมูลสมมติใน `01_water_runs.csv` หากซ้อมให้พิมพ์ `ยกเลิก` หากต้องการส่งขึ้น Dashboard ให้ตั้งค่าสิทธิ์ส่งผลบนเครื่องผู้สอนก่อน ตรวจร่างแล้วพิมพ์ `ยืนยัน`
+
+## ผู้สอน Day 2 · บ้านกล้วยทอง
+
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/banana-watch --yes
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/banana-demo --yes
+
+ตั้งค่าสิทธิ์ด้วยคำสั่งที่ได้รับแยกจากผู้จัดอบรม เปิด Gateway และแชตใหม่ใน Hermes Desktop พิมพ์ “เริ่มเฝ้าฐานข้อมูลบ้านกล้วยทอง” ตรวจสถานะใน Routines เมื่อจบกิจกรรมพิมพ์ “หยุดเฝ้าฐานข้อมูลบ้านกล้วยทอง” หากต้องการดูรายงานทันที ใช้ `/banana-demo` ตรวจร่างก่อนพิมพ์ `ยืนยัน` หรือ `ยกเลิก`
+
+ผู้เรียนเปิดหน้าเข้าร่วมกิจกรรมด้วยรหัสกลุ่มที่ได้รับจากผู้สอน ไม่ต้องติดตั้ง Skill ทั้งสองตัว
 
 ## ลิงก์ติดตั้งเดิมผ่าน Cloudflare
 
