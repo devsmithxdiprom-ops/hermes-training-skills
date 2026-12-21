@@ -11,3 +11,6 @@
 !/banana-watch/scripts/watch.py
 !/banana-demo/SKILL.md
 !/banana-demo/scripts/banana.py
+!/telegram/banana-approval/__init__.py
+!/telegram/banana-approval/plugin.yaml
+!/telegram/bind.py

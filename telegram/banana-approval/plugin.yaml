@@ -1,0 +1,5 @@
+name: banana-approval
+version: 1.0.0
+description: "Handle explicit Thai banana hold decisions from the instructor's Telegram DM."
+provides_hooks:
+  - post_gateway_admission

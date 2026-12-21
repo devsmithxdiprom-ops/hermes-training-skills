@@ -9,6 +9,8 @@ No third-party dependencies. Shares the key and server with banana-demo.
 """
 import http.client
 import json
+import re
+import tempfile
 from pathlib import Path
 import sys
 from urllib.parse import urlsplit
@@ -93,7 +95,17 @@ def main():
         print("ผิดปกติ: " + ("; ".join(flagged) if flagged else "ไม่มี"))
         return
     if len(args) in (3, 4) and args[0] == "alert" and (len(args) == 3 or args[3] == "--hold"):
+        if not re.fullmatch(r"[A-D]|[กขค][1-9][0-9]?", args[1]):
+            raise SystemExit("ตรวจชื่อล็อต")
         result = request("POST", "/api/alert", {"lot": args[1], "message": args[2], "hold": len(args) == 4})
+        if result.get("receipt") and (BASE / "decision-key").is_file():
+            with tempfile.NamedTemporaryFile(mode="w", dir=BASE, delete=False) as f:
+                f.write(result["receipt"])
+            Path(f.name).replace(BASE / ("pending-" + args[1]))
+            print(f"บ้านกล้วยทอง · ล็อต {args[1]}\n{args[2]}\n"
+                  f"ตอบภายใน 15 นาทีด้วยข้อความใดข้อความหนึ่ง\n"
+                  f"อนุมัติกักล็อต {args[1]}\nปฏิเสธกักล็อต {args[1]}")
+            return
         print("HTTP 200 · หน้าจอเดโมรับแจ้งเตือนเวลา", result["received"], "น. ·", result["hold"])
         return
     raise SystemExit("ใช้: setup | lots | check | alert LOT MESSAGE [--hold]")
