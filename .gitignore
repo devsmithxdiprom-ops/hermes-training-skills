@@ -1,0 +1,9 @@
+*
+!*/
+!.gitignore
+!/README.md
+!/water-demo/SKILL.md
+!/water-demo/scripts/water.py
+!/water-demo/01_water_runs.csv
+!/submit-report/SKILL.md
+!/submit-report/scripts/submit.py
