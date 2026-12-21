@@ -1,0 +1,58 @@
+{
+  "skills": [
+    {
+      "name": "site-notes",
+      "description": "จัดบันทึกหน้างาน แยกสิ่งที่เห็น สิ่งที่ฟังมา ข้อสันนิษฐาน",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "pick-task",
+      "description": "คัดงาน 1 งานที่ทำระบบให้เสร็จในวันลงพื้นที่ พร้อมเหตุผล",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "time-study",
+      "description": "บันทึกและเทียบเวลางานก่อนกับหลังใช้ Agent อย่างน้อย 3 รอบ",
+      "files": [
+        "SKILL.md",
+        "scripts/time_study.py"
+      ]
+    },
+    {
+      "name": "mask-data",
+      "description": "ปิดชื่อ เบอร์ เลขบัตรใน CSV หรือ TXT ก่อนส่งให้โมเดล",
+      "files": [
+        "SKILL.md",
+        "scripts/mask_data.py"
+      ]
+    },
+    {
+      "name": "test-ten",
+      "description": "สร้างชุดทดสอบ 10 ข้อ บันทึกผล และสรุปว่าผ่าน 8 ข้อหรือไม่",
+      "files": [
+        "SKILL.md",
+        "templates/test-ten.md"
+      ]
+    },
+    {
+      "name": "handover-note",
+      "description": "เขียนคู่มือย่อ 1 หน้าให้พนักงาน ตอนส่งมอบ Agent",
+      "files": [
+        "SKILL.md",
+        "templates/handover.md"
+      ]
+    },
+    {
+      "name": "skill-interview",
+      "description": "ถามทีละข้อ แล้วเขียนวิธีทำงานของผู้ใช้เป็น Skill ใหม่",
+      "files": [
+        "SKILL.md",
+        "templates/skill-template.md"
+      ]
+    }
+  ]
+}

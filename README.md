@@ -10,6 +10,24 @@
 
 เปิดแชตใหม่ใน Hermes Desktop แล้วพิมพ์ `/submit-report` เตรียมรหัสกลุ่มที่ได้รับจากผู้สอนสำหรับส่งรายงาน
 
+## ชุดลงพื้นที่ · Day 3 และ Day 4
+
+| Skill | ใช้เมื่อ |
+| --- | --- |
+| [site-notes](site-notes/SKILL.md) | จัดบันทึกหน้างาน แยกสิ่งที่เห็น ฟังมา และสันนิษฐาน |
+| [pick-task](pick-task/SKILL.md) | เลือกงาน 1 งานที่ทำให้เสร็จในวันลงพื้นที่ |
+| [time-study](time-study/SKILL.md) | เทียบเวลาก่อนและหลังใช้ Agent อย่างน้อย 3 รอบ (ต้องมี Python 3) |
+| [mask-data](mask-data/SKILL.md) | ปิดข้อมูลส่วนบุคคลใน CSV, TXT, MD ภายในเครื่อง (ต้องมี Python 3) |
+| [test-ten](test-ten/SKILL.md) | ชุดทดสอบ 10 ข้อก่อนส่งมอบ |
+| [handover-note](handover-note/SKILL.md) | คู่มือย่อ 1 หน้าตอนส่งมอบ |
+| [skill-interview](skill-interview/SKILL.md) | ถามวิธีทำงานแล้วเขียนเป็น Skill ใหม่ |
+
+กดติดตั้งเข้า Hermes Desktop ได้ที่ https://devsmithxdiprom-ops.github.io/hermes-training-skills/
+
+หรือติดตั้งผ่าน Terminal ทีละตัวโดยเปลี่ยนชื่อท้ายคำสั่ง
+
+    hermes skills install devsmithxdiprom-ops/hermes-training-skills/site-notes --yes
+
 ## ผู้สอน
 
     hermes skills install devsmithxdiprom-ops/hermes-training-skills/water-demo --yes

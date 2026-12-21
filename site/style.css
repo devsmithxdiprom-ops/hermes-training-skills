@@ -1,0 +1,33 @@
+@font-face{font-family:Seed;src:url(LINESeedSansTH_W_Rg.woff2);font-display:swap}
+@font-face{font-family:Seed;src:url(LINESeedSansTH_W_Bd.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#211e35;background:#faf9fc;font:17px/1.7 Seed,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(960px,92%);margin:auto}
+header{background:#1d1b26;color:white}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+header span{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+h1,h2{line-height:1.35;margin:6px 0 14px}
+h1{font-size:clamp(30px,4vw,46px)}
+h2{font-size:clamp(22px,3vw,27px)}
+h3{font-size:20px;margin:0}
+p{margin:10px 0}
+a{color:#312c85}
+.brief{padding:38px 0 28px;border-bottom:2px solid #312c85}
+.brief p{max-width:760px;font-size:19px}
+section{padding:28px 0;border-bottom:1px solid #d5d3e0}
+ol{padding-left:25px;margin:0}
+li{margin:8px 0}
+.skill{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:center;padding:20px 0;border-top:1px solid #dedbe7}
+.skill:first-of-type{border-top:0}
+.skill p{margin:4px 0;max-width:60ch}
+.skill small{font-size:15px;color:#58546a}
+.btn,button{display:inline-block;min-height:44px;padding:9px 18px;border:1px solid #312c85;border-radius:6px;background:#312c85;color:white;font:inherit;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
+button{background:transparent;color:#312c85}
+.btn:hover,button:hover{background:#1d1b26;color:white}
+code,pre{background:#efedf7;color:#312c66}
+code{padding:2px 4px;font-size:.91em}
+pre{white-space:pre-wrap;padding:16px;margin:12px 0;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+summary{font-weight:700;color:#312c85;cursor:pointer;padding:12px 0;min-height:44px}
+.warn{background:#eef7f8;border-left:4px solid #12b8c4;padding:12px 16px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6700ae;outline-offset:3px}
+@media(max-width:640px){body,.brief p{font-size:16px}header b{font-size:14px}.skill{grid-template-columns:1fr}.btn{display:block}}
