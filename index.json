@@ -31,6 +31,14 @@
       ]
     },
     {
+      "name": "sheet-visual",
+      "description": "อ่านตารางจาก Google Sheets แล้วสร้างหน้ากราฟที่กดเลือกดูได้",
+      "files": [
+        "SKILL.md",
+        "templates/page.html"
+      ]
+    },
+    {
       "name": "mask-data",
       "description": "ปิดชื่อ เบอร์ เลขบัตรใน CSV หรือ TXT ก่อนส่งให้โมเดล",
       "files": [

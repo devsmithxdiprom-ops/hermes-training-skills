@@ -18,6 +18,7 @@
 | [pick-task](pick-task/SKILL.md) | เลือกงาน 1 งานที่ทำให้เสร็จในวันลงพื้นที่ |
 | [time-study](time-study/SKILL.md) | เทียบเวลาก่อนและหลังใช้ Agent อย่างน้อย 3 รอบ (ต้องมี Python 3) |
 | [client-page](client-page/SKILL.md) | สร้างหน้าเว็บหน้าเดียวให้ผู้ประกอบการ ลากตัวเลขดูเวลาที่ได้คืน |
+| [sheet-visual](sheet-visual/SKILL.md) | อ่าน Google Sheets หรือ CSV แล้วสร้างหน้ากราฟที่กดเลือกดูได้ |
 | [mask-data](mask-data/SKILL.md) | ปิดข้อมูลส่วนบุคคลใน CSV, TXT, MD ภายในเครื่อง (ต้องมี Python 3) |
 | [test-ten](test-ten/SKILL.md) | ชุดทดสอบ 10 ข้อก่อนส่งมอบ |
 | [handover-note](handover-note/SKILL.md) | คู่มือย่อ 1 หน้าตอนส่งมอบ |
