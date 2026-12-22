@@ -93,11 +93,11 @@ def ask():
 
 def setup():
     t = ask()
-    t = t.strip()
+    t = re.sub(r"\s+", "", t)  # เผื่อคัดลอกมาแล้วมีช่องว่างหรือขึ้นบรรทัดใหม่
     if not t:
         not_saved("ผู้ใช้ปิดหน้าต่างหรือไม่ได้ใส่ token")
     if not re.fullmatch(r"[\x21-\x7e]{16,}", t):
-        not_saved("รูปแบบไม่ถูกต้อง คัดลอกใหม่ให้ครบ")
+        not_saved(f"รูปแบบไม่ถูกต้อง ได้รับ {len(t)} ตัวอักษร token ปกติขึ้นต้นด้วย ccsk- ให้คัดลอกใหม่ให้ครบ")
     status, raw = http("GET", f"{BASE}/v1/me", t, timeout=30)
     if status >= 400:
         not_saved(explain(status, raw))
