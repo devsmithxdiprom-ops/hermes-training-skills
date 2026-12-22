@@ -23,6 +23,14 @@
       ]
     },
     {
+      "name": "client-page",
+      "description": "สร้างหน้าเว็บหน้าเดียวให้ผู้ประกอบการ ลากตัวเลขดูเวลาที่ได้คืน",
+      "files": [
+        "SKILL.md",
+        "templates/page.html"
+      ]
+    },
+    {
       "name": "mask-data",
       "description": "ปิดชื่อ เบอร์ เลขบัตรใน CSV หรือ TXT ก่อนส่งให้โมเดล",
       "files": [

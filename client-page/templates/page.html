@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เวลาที่ได้คืน</title>
+<style>
+:root{--ink:#0d2b2a;--mid:#4d6765;--line:#c9d8d5;--bg:#f3f8f7;--used:#0f625c;--back:#ffb000;--idle:#dce8e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "LINE Seed Sans TH","Leelawadee UI",Thonburi,"Noto Sans Thai",sans-serif}
+main{width:min(1180px,92%);margin:auto;padding:32px 0 48px}
+h1{font-size:clamp(24px,3vw,36px);line-height:1.35;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 12px}p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:start;gap:20px}.top p,.note{color:var(--mid);font-size:16px}
+button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--used);border-radius:6px;background:transparent;color:var(--used);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--used);color:#fff}
+:focus-visible{outline:3px solid #b34700;outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:36px 0}
+.big{font-size:clamp(76px,11vw,148px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.hero strong{font-size:24px;line-height:1.4}.sum{font-size:20px;margin-top:14px}
+#cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,1fr);gap:4px}
+#cal i{aspect-ratio:1;border-radius:3px;background:var(--idle);transition:background-color .25s}#cal i.u{background:var(--used)}#cal i.b{background:var(--back)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:16px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 36px;padding:26px 0;border-block:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}output{font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--used);cursor:pointer}
+input[type=number]{font:inherit;width:110px;min-height:44px;padding:4px 10px;border:1px solid var(--mid);border-radius:6px;background:#fff;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chips button{font-size:16px;padding:4px 12px}
+.money{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;padding:30px 0 0}
+ol,ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid var(--line)}ol li{display:grid;grid-template-columns:78px 1fr;gap:12px}
+ol b{font-size:15px;text-align:center;border-radius:4px;padding:2px 0;align-self:start;background:var(--idle)}ol b.Agent{background:var(--back)}ol b.คนตรวจ{background:var(--used);color:#fff}
+.sample{background:#ffe3a1;padding:2px 10px;border-radius:4px;font-size:16px;display:inline-block;margin-top:8px;color:var(--ink)!important}
+[hidden]{display:none!important}
+@media(max-width:800px){.hero,.ctl,.two{grid-template-columns:1fr;gap:26px}#cal{gap:2px}}
+@media print{button,input[type=range]{display:none}body{background:#fff;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;width:100%}.hero,.ctl,.two{padding:14px 0}.hero{grid-template-columns:2fr 3fr}.ctl{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.big{font-size:80px}section{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){#cal i{transition:none}}
+</style></head><body><main id="app" hidden>
+<div class="top"><div><h1 id="task"></h1><p id="client"></p><p class="sample" id="sample" hidden>ข้อมูลสมมติสำหรับสาธิต</p></div><button type="button" id="print">พิมพ์ / PDF</button></div>
+<section class="hero"><div aria-live="polite"><strong id="lead"></strong><div class="big" id="big"></div><strong>ชั่วโมงต่อเดือน</strong><p class="sum" id="sum"></p></div>
+<div><div id="cal" role="img"></div><div class="key"><span style="--c:var(--back)" id="kb"></span><span style="--c:var(--used)" id="ku"></span><span style="--c:var(--idle)">เวลาทำงานอื่น</span></div><p class="note" id="scale"></p></div></section>
+<section class="ctl"><div><label for="v"><span id="vl"></span><output id="vo"></output></label><input type="range" id="v" min="0"><div class="chips" id="chips"></div></div>
+<div><label for="a">ตอนนี้ใช้เวลา<output id="ao"></output></label><input type="range" id="a" min="0" step="0.5"><p class="note" id="as"></p></div>
+<div><label for="b">หลังใช้ Agent รวมเวลาตรวจ<output id="bo"></output></label><input type="range" id="b" min="0" step="0.5"><p class="note" id="bs"></p></div>
+<div class="money"><label for="w">ค่าแรงต่อชั่วโมง (บาท)</label><input type="number" id="w" min="0" step="1" inputmode="decimal"><span id="baht"></span></div></section>
+<section class="two"><div><h2>ตอนนี้ทำอย่างไร</h2><ol id="s1"></ol></div><div><h2>ข้อเสนอเมื่อมี Agent ช่วย</h2><ol id="s2"></ol></div>
+<div id="cw"><h2>ต้องยืนยันก่อนเชื่อตัวเลข</h2><ul id="confirm"></ul></div><div id="nw"><h2>ทำอะไรต่อ</h2><ul id="next"></ul></div></section>
+</main><p id="err" style="padding:40px" hidden>ยังไม่มีข้อมูลในหน้านี้ ให้ Hermes สร้างไฟล์ใหม่ด้วย /client-page</p>
+<script>
+const D = "__DATA__";
+const $ = id => document.getElementById(id), num = x => typeof x === 'number' && isFinite(x) && x >= 0;
+const f = (n, d = 1) => n.toLocaleString('th-TH', {maximumFractionDigits: d});
+const vols = (D.volumes || []).filter(x => num(x.value));
+if (!D.before || !num(D.before.minutes) || !vols.length) $('err').hidden = false;
+else {
+  $('app').hidden = false;
+  const A = D.after || {}, unit = D.unit || 'ครั้ง', days = num(D.days) && D.days ? D.days : 22, aim = num(A.minutes) ? A.minutes : D.before.minutes;
+  document.title = $('task').textContent = D.task || 'งานที่เลือก';
+  $('client').textContent = D.client || ''; $('sample').hidden = !D.sample;
+  $('vl').textContent = 'จำนวน' + unit + 'ต่อวัน';
+  $('as').textContent = 'ที่มา: ' + (D.before.source || 'ไม่ได้ระบุ');
+  $('bs').textContent = num(A.minutes) ? 'ที่มา: ' + (A.source || 'ไม่ได้ระบุ') : 'ยังไม่มีข้อมูล ลากเพื่อลองตั้งเป้า';
+  const hi = Math.max(...vols.map(x => x.value)); $('v').max = Math.max(5, Math.ceil(hi * 1.5)); $('v').step = vols.every(x => Number.isInteger(x.value)) ? 1 : 0.1;
+  $('a').max = $('b').max = Math.max(5, Math.ceil(Math.max(D.before.minutes, aim) * 1.5));
+  if (![D.before.minutes, aim].every(x => Number.isInteger(x * 2))) $('a').step = $('b').step = 'any';
+  $('v').value = vols[0].value; $('a').value = D.before.minutes; $('b').value = aim; if (num(D.wage)) $('w').value = D.wage;
+  const steps = (el, list) => (list || []).forEach(s => { const li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span'); b.textContent = s.who; if (['Agent', 'คนตรวจ'].includes(s.who)) b.className = s.who; t.textContent = s.text; li.append(b, t); el.append(li) });
+  steps($('s1'), D.before.steps); steps($('s2'), A.steps);
+  for (const [k, w] of [['confirm', 'cw'], ['next', 'nw']]) { $(w).hidden = !(D[k] || []).length; (D[k] || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; $(k).append(li) }) }
+  const chips = vols.map(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (x.label || 'ค่าที่ได้มา') + ' ' + f(x.value); b.onclick = () => glide(x.value); $('chips').append(b); return [b, x.value] });
+  let run = 0;
+  function glide(to) {
+    const from = +$('v').value, t0 = performance.now(), me = ++run;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { $('v').value = to; return draw() }
+    const step = t => { if (me !== run) return; const p = Math.min(1, (t - t0) / 700); $('v').value = from + (to - from) * (1 - (1 - p) ** 3); if (p === 1) $('v').value = to; draw(); if (p < 1) requestAnimationFrame(step) };
+    requestAnimationFrame(step);
+  }
+  function draw() {
+    const v = +$('v').value, a = +$('a').value, b = +$('b').value, old = v * days * a / 60, now = v * days * b / 60, back = old - now, n = Math.abs(back);
+    $('vo').textContent = f(v) + ' ' + unit; $('ao').textContent = f(a, 2) + ' นาที'; $('bo').textContent = f(b, 2) + ' นาที';
+    $('lead').textContent = back < 0 ? 'ใช้เวลาเพิ่ม' : num(A.minutes) || b !== a ? 'ได้เวลาคืนประมาณ' : 'ลองลากเวลาหลังใช้';
+    $('big').textContent = f(n);
+    $('sum').textContent = 'จาก ' + f(old) + ' เหลือ ' + f(now) + ' ชั่วโมง' + (back > 0 ? ' หรือได้คืน ' + f(back / 8) + ' วันทำงาน' : '');
+    const cols = Math.min(60, Math.max(Math.ceil(days), Math.ceil(Math.max(old, now) / 8))), cells = cols * 8, cal = $('cal');
+    while (cal.children.length < cells) cal.append(document.createElement('i'));
+    while (cal.children.length > cells) cal.lastChild.remove();
+    const u = Math.round(now), e = Math.round(Math.max(old, now));
+    [...cal.children].forEach((c, i) => c.className = i < u ? 'u' : i < e ? 'b' : '');
+    cal.setAttribute('aria-label', 'ใช้ ' + f(now) + ' ชั่วโมง ได้คืน ' + f(Math.max(0, back)) + ' ชั่วโมง');
+    $('kb').textContent = 'ได้คืน ' + f(Math.max(0, back)) + ' ชม.'; $('ku').textContent = 'ยังใช้กับงานนี้ ' + f(now) + ' ชม.';
+    $('scale').textContent = '1 ช่องคือ 1 ชั่วโมง 1 แถวตั้งคือ 1 วันทำงาน (8 ชั่วโมง) คิดเดือนละ ' + f(days) + ' วัน' + (cols > days ? ' งานนี้เกินเวลาของพนักงาน 1 คน' : '');
+    chips.forEach(([el, x]) => el.setAttribute('aria-pressed', x === v));
+    const w = $('w').value === '' ? NaN : +$('w').value;
+    $('baht').textContent = num(w) ? (back >= 0 ? 'เวลาที่ได้คืนคิดเป็นมูลค่าประมาณ ' : 'เวลาที่เพิ่มคิดเป็นมูลค่าประมาณ ') + f(n * w, 0) + ' บาทต่อเดือน (ค่าจ้างไม่ได้ลดลงเอง)' : 'ใส่ค่าแรงเพื่อดูมูลค่าของเวลา';
+  }
+  for (const id of ['v', 'a', 'b', 'w']) $(id).addEventListener('input', () => { run++; draw() });
+  $('print').onclick = () => print();
+  draw();
+}
+</script></body></html>

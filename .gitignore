@@ -33,6 +33,8 @@
 !/time-study/SKILL.md
 !/time-study/tests/test_time_study.py
 !/time-study/scripts/time_study.py
+!/client-page/SKILL.md
+!/client-page/templates/page.html
 !/mask-data/SKILL.md
 !/mask-data/tests/test_mask_data.py
 !/mask-data/scripts/mask_data.py
