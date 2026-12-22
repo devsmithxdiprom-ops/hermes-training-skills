@@ -59,29 +59,48 @@ def explain(status, raw):
     return f"{hint.get(status, 'เซิร์ฟเวอร์ไม่รับคำขอ')} (HTTP {status}: {str(msg)[:300]})"
 
 
+def not_saved(msg):
+    # จบด้วยรหัส 0 เพื่อไม่ให้ Agent ลองคำสั่ง python ตัวถัดไปแล้วเปิดหน้าต่างซ้ำ
+    print(f"ยังไม่ได้บันทึก token: {msg}")
+    sys.exit(0)
+
+
+def ask():
+    """รับ token จากหน้าต่างในเครื่อง คืนค่าว่างเมื่อผู้ใช้ยกเลิก"""
+    text = "วาง token ที่ได้รับจากผู้สอน แล้วกด OK"
+    if sys.platform == "darwin":
+        r = subprocess.run(["osascript", "-e", f'text returned of (display dialog "{text}" default answer "" with hidden answer with title "Hermes make-image")'],
+                           capture_output=True, text=True)
+        if r.returncode == 0 or "-128" in r.stderr:  # -128 คือกดยกเลิก
+            return r.stdout
+    else:
+        try:
+            import tkinter
+            from tkinter import simpledialog
+            root = tkinter.Tk()
+            root.withdraw()
+            root.attributes("-topmost", True)
+            t = simpledialog.askstring("Hermes make-image", text, show="*", parent=root)
+            root.destroy()
+            return t or ""
+        except Exception:  # ไม่มีหน้าจอหรือไม่มี tkinter
+            pass
+    if not sys.stdin.isatty():
+        not_saved("เปิดหน้าต่างไม่ได้ ให้ผู้ใช้เปิด Terminal หรือ PowerShell เอง แล้วรันคำสั่ง setup นี้")
+    import getpass
+    return getpass.getpass("วาง token แล้วกด Enter (จะไม่เห็นตัวอักษร): ")
+
+
 def setup():
-    t = ""
-    try:
-        import tkinter
-        from tkinter import simpledialog
-        root = tkinter.Tk()
-        root.withdraw()
-        root.attributes("-topmost", True)
-        t = simpledialog.askstring("Hermes make-image", "วาง token ที่ได้รับจากผู้สอน แล้วกด OK", show="*", parent=root) or ""
-        root.destroy()
-    except Exception:  # ไม่มีหน้าจอหรือไม่มี tkinter
-        if not sys.stdin.isatty():
-            die("เปิดหน้าต่างไม่ได้ ให้ผู้ใช้เปิด Terminal หรือ PowerShell เอง แล้วรันคำสั่ง setup นี้")
-        import getpass
-        t = getpass.getpass("วาง token แล้วกด Enter (จะไม่เห็นตัวอักษร): ")
+    t = ask()
     t = t.strip()
     if not t:
-        die("ยังไม่ได้ใส่ token")
+        not_saved("ผู้ใช้ปิดหน้าต่างหรือไม่ได้ใส่ token")
     if not re.fullmatch(r"[\x21-\x7e]{16,}", t):
-        die("รูปแบบ token ไม่ถูกต้อง คัดลอกใหม่ให้ครบ")
+        not_saved("รูปแบบไม่ถูกต้อง คัดลอกใหม่ให้ครบ")
     status, raw = http("GET", f"{BASE}/v1/me", t, timeout=30)
     if status >= 400:
-        die(explain(status, raw))
+        not_saved(explain(status, raw))
     os.makedirs(os.path.dirname(TOKEN_FILE), exist_ok=True)
     with os.fdopen(os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
         f.write(t)
