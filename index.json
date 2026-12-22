@@ -69,6 +69,14 @@
         "SKILL.md",
         "templates/skill-template.md"
       ]
+    },
+    {
+      "name": "make-image",
+      "description": "สร้างหรือแก้ภาพ เช่น โปสเตอร์ ป้าย จากคำบอกภาษาไทย",
+      "files": [
+        "SKILL.md",
+        "scripts/make_image.py"
+      ]
     }
   ]
 }

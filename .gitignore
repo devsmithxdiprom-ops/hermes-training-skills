@@ -44,6 +44,8 @@
 !/test-ten/templates/test-ten.md
 !/handover-note/SKILL.md
 !/handover-note/templates/handover.md
+!/make-image/SKILL.md
+!/make-image/scripts/make_image.py
 !/index.html
 !/examples.html
 !/site/orders.csv

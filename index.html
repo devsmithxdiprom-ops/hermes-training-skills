@@ -24,6 +24,8 @@
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23client-page">ติดตั้งใน Hermes</a></div>
 <div class="skill"><div><h3>จาก Google Sheets เป็นกราฟ <code>/sheet-visual</code></h3><p>อ่านตารางผ่าน Connector หรือไฟล์ CSV แล้วสร้างหน้ากราฟที่กดเลือกดูได้</p><small>ใช้กับ Google Sheets ต้องต่อใน Connections ก่อน · <a href="sheet-visual/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23sheet-visual">ติดตั้งใน Hermes</a></div>
+<div class="skill"><div><h3>สร้างโปสเตอร์และภาพ <code>/make-image</code></h3><p>บอกเป็นภาษาไทย แล้วได้ภาพพร้อมข้อความไทย สั่งแก้ภาพเดิมต่อได้</p><small>ต้องมี Python 3 และ token จากผู้สอน ใส่ token ในหน้าต่างที่เปิดขึ้นมา ห้ามวางในแชต · <a href="make-image/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
+<a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23make-image">ติดตั้งใน Hermes</a></div>
 <div class="skill"><div><h3>ปิดข้อมูลส่วนบุคคล <code>/mask-data</code></h3><p>แทนชื่อ เบอร์ และเลขบัตรในไฟล์ CSV, TXT, MD ด้วยรหัส ทำงานในเครื่อง</p><small>ต้องมี Python 3 · <a href="mask-data/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23mask-data">ติดตั้งใน Hermes</a></div>
 <div class="skill"><div><h3>ทดสอบ 10 ข้อ <code>/test-ten</code></h3><p>ร่างชุดคำถามพร้อมคำตอบที่คาดไว้ ผ่านเมื่อถูก 8 ข้อขึ้นไป</p><small><a href="test-ten/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
@@ -34,7 +36,7 @@
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23skill-interview">ติดตั้งใน Hermes</a></div>
 </section>
 <section><details><summary>ถ้าปุ่มไม่เปิด Hermes ให้ติดตั้งผ่าน Terminal</summary>
-<p>เปิด Terminal บน Mac หรือ PowerShell บน Windows วางคำสั่งนี้แล้วกด Enter จะติดตั้งครบทั้ง 9 ตัว</p>
+<p>เปิด Terminal บน Mac หรือ PowerShell บน Windows วางคำสั่งนี้แล้วกด Enter จะติดตั้งครบทั้ง 10 ตัว</p>
 <p>บน Windows ให้เปิด PowerShell แบบปกติ อย่าเลือก Run as administrator เพราะ Hermes จะมองไม่เห็น Skill และขึ้นว่า Unknown command</p>
 <pre id="cmds">hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#site-notes&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#pick-task&quot; --yes
@@ -44,7 +46,8 @@ hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-trainin
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#mask-data&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#test-ten&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#handover-note&quot; --yes
-hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#skill-interview&quot; --yes</pre><button type="button" id="copy">คัดลอกคำสั่ง</button> <span role="status" id="done"></span></details>
+hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#skill-interview&quot; --yes
+hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#make-image&quot; --yes</pre><button type="button" id="copy">คัดลอกคำสั่ง</button> <span role="status" id="done"></span></details>
 <details><summary>ไฟล์ฝึกและชุดติดตั้งสำรอง (ZIP)</summary><p>มีข้อมูลสมมติสำหรับลองแต่ละ Skill และวิธีติดตั้งเองใน README</p><p><a class="btn" href="site/Field-Skills.zip" download>ดาวน์โหลด Field-Skills.zip</a></p></details></section>
 <section><h2>ก่อนใช้กับข้อมูลจริง</h2><p class="warn">ข้อความหรือไฟล์ที่วางในแชตจะถูกส่งไปที่ผู้ให้บริการโมเดล เมื่อใช้ <code>/mask-data</code> ให้บอกแค่ที่อยู่ไฟล์ แล้วเปิดไฟล์ผลลัพธ์ตรวจเองทุกครั้ง เพราะชื่อเล่นและที่อยู่อาจหลงเหลือ</p></section>
 </main>
