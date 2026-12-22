@@ -29,6 +29,8 @@
 
 คัดลอกข้อความตัวอย่างของทั้ง 10 Skill ได้ที่ https://devsmithxdiprom-ops.github.io/hermes-training-skills/examples.html
 
+ติดตั้ง `/make-image` จาก ZIP ด้วยข้อความใน Hermes (มีทั้ง Windows และ Mac) ได้ที่ https://devsmithxdiprom-ops.github.io/hermes-training-skills/#make-image-zip
+
 บน Windows ให้ติดตั้งจาก PowerShell แบบปกติ อย่าใช้ Run as administrator เพราะ Hermes จะมองไม่เห็น Skill
 
 หรือติดตั้งผ่าน Terminal ทีละตัวโดยเปลี่ยนชื่อท้ายคำสั่ง

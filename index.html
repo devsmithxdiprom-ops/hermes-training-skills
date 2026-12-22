@@ -24,7 +24,7 @@
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23client-page">ติดตั้งใน Hermes</a></div>
 <div class="skill"><div><h3>จาก Google Sheets เป็นกราฟ <code>/sheet-visual</code></h3><p>อ่านตารางผ่าน Connector หรือไฟล์ CSV แล้วสร้างหน้ากราฟที่กดเลือกดูได้</p><small>ใช้กับ Google Sheets ต้องต่อใน Connections ก่อน · <a href="sheet-visual/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23sheet-visual">ติดตั้งใน Hermes</a></div>
-<div class="skill"><div><h3>สร้างโปสเตอร์และภาพ <code>/make-image</code></h3><p>บอกเป็นภาษาไทย แล้วได้ภาพพร้อมข้อความไทย สั่งแก้ภาพเดิมต่อได้</p><small>ต้องมี Python 3 และ token จากผู้สอน ใส่ token ในหน้าต่างที่เปิดขึ้นมา ห้ามวางในแชต · <a href="make-image/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
+<div class="skill"><div><h3>สร้างโปสเตอร์และภาพ <code>/make-image</code></h3><p>บอกเป็นภาษาไทย แล้วได้ภาพพร้อมข้อความไทย สั่งแก้ภาพเดิมต่อได้</p><small>ต้องมี Python 3 และ token จากผู้สอน ใส่ token ในหน้าต่างที่เปิดขึ้นมา ห้ามวางในแชต · <a href="#make-image-zip">ติดตั้งจาก ZIP</a> · <a href="make-image/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23make-image">ติดตั้งใน Hermes</a></div>
 <div class="skill"><div><h3>ปิดข้อมูลส่วนบุคคล <code>/mask-data</code></h3><p>แทนชื่อ เบอร์ และเลขบัตรในไฟล์ CSV, TXT, MD ด้วยรหัส ทำงานในเครื่อง</p><small>ต้องมี Python 3 · <a href="mask-data/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23mask-data">ติดตั้งใน Hermes</a></div>
@@ -48,6 +48,26 @@ hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-trainin
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#handover-note&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#skill-interview&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#make-image&quot; --yes</pre><button type="button" id="copy">คัดลอกคำสั่ง</button> <span role="status" id="done"></span></details>
+<details id="make-image-zip"><summary>ติดตั้ง /make-image จากไฟล์ ZIP ด้วยข้อความใน Hermes</summary>
+<ol><li>ดาวน์โหลด ZIP เก็บไว้ใน Downloads ไม่ต้องแตกไฟล์เอง</li><li>เปิดแชตใหม่ใน Hermes แล้ววางข้อความของเครื่องคุณ</li><li>เปิดแชตใหม่ แล้วใส่ token ตาม<a href="examples.html#make-image">ข้อความตัวอย่าง</a></li></ol>
+<p><a class="btn" href="site/Make-Image-Skill.zip" download>ดาวน์โหลด Make-Image-Skill.zip</a></p>
+<h3>Windows</h3>
+<pre id="zip-win">ช่วยติดตั้ง Skill จากไฟล์ ZIP ในเครื่อง Windows นี้ให้หน่อย
+1. ไฟล์อยู่ที่ %USERPROFILE%\Downloads\Make-Image-Skill.zip
+2. แตก ZIP ไว้ที่ %USERPROFILE%\Downloads\Make-Image-Skill
+3. คัดลอกโฟลเดอร์ make-image ไปไว้ที่ %LOCALAPPDATA%\hermes\skills\make-image
+4. ถ้ามี make-image อยู่แล้วให้หยุดและถามก่อน ห้ามเขียนทับ และห้ามลบหรือแก้ Skill อื่น
+5. ไม่ต้องรันสคริปต์ใน Skill และไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
+6. ตรวจว่ามีไฟล์ SKILL.md และ scripts\make_image.py ในโฟลเดอร์ที่ติดตั้ง แล้วบอกผล</pre><button type="button" data-copy="zip-win">คัดลอกข้อความสำหรับ Windows</button> <span role="status"></span>
+<h3>Mac</h3>
+<pre id="zip-mac">ช่วยติดตั้ง Skill จากไฟล์ ZIP ในเครื่อง Mac นี้ให้หน่อย
+1. ไฟล์อยู่ที่ ~/Downloads/Make-Image-Skill.zip
+2. แตก ZIP ไว้ที่ ~/Downloads/Make-Image-Skill
+3. คัดลอกโฟลเดอร์ make-image ไปไว้ที่ ~/.hermes/skills/make-image
+4. ถ้ามี make-image อยู่แล้วให้หยุดและถามก่อน ห้ามเขียนทับ และห้ามลบหรือแก้ Skill อื่น
+5. ไม่ต้องรันสคริปต์ใน Skill และไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ
+6. ตรวจว่ามีไฟล์ SKILL.md และ scripts/make_image.py ในโฟลเดอร์ที่ติดตั้ง แล้วบอกผล</pre><button type="button" data-copy="zip-mac">คัดลอกข้อความสำหรับ Mac</button> <span role="status"></span>
+</details>
 <details><summary>ไฟล์ฝึกและชุดติดตั้งสำรอง (ZIP)</summary><p>มีข้อมูลสมมติสำหรับลองแต่ละ Skill และวิธีติดตั้งเองใน README</p><p><a class="btn" href="site/Field-Skills.zip" download>ดาวน์โหลด Field-Skills.zip</a></p></details></section>
 <section><h2>ก่อนใช้กับข้อมูลจริง</h2><p class="warn">ข้อความหรือไฟล์ที่วางในแชตจะถูกส่งไปที่ผู้ให้บริการโมเดล เมื่อใช้ <code>/mask-data</code> ให้บอกแค่ที่อยู่ไฟล์ แล้วเปิดไฟล์ผลลัพธ์ตรวจเองทุกครั้ง เพราะชื่อเล่นและที่อยู่อาจหลงเหลือ</p></section>
 </main>
@@ -57,4 +77,11 @@ document.getElementById('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(pre.textContent + '\n'); done.textContent = 'คัดลอกแล้ว' }
   catch { getSelection().selectAllChildren(pre); done.textContent = 'เลือกข้อความแล้ว กรุณากดคัดลอก' }
 }
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  const pre = document.getElementById(b.dataset.copy), done = b.nextElementSibling
+  try { await navigator.clipboard.writeText(pre.textContent); done.textContent = 'คัดลอกแล้ว' }
+  catch { getSelection().selectAllChildren(pre); done.textContent = 'เลือกข้อความแล้ว กรุณากดคัดลอก' }
+})
+document.querySelector('a[href="#make-image-zip"]').onclick = () => { document.getElementById('make-image-zip').open = true }
+if (location.hash === '#make-image-zip') document.getElementById('make-image-zip').open = true
 </script></body></html>
