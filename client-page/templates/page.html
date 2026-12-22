@@ -2,45 +2,55 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เวลาที่ได้คืน</title>
 <style>
-:root{--ink:#0d2b2a;--mid:#4d6765;--line:#c9d8d5;--bg:#f3f8f7;--used:#0f625c;--back:#ffb000;--idle:#dce8e5}
+@font-face{font-family:Seed;src:local("LINE Seed Sans TH Regular"),local("LINESeedSansTH-Regular"),url(https://devsmithxdiprom-ops.github.io/hermes-training-skills/site/LINESeedSansTH_W_Rg.woff2);font-display:swap}
+@font-face{font-family:Seed;src:local("LINE Seed Sans TH Bold"),local("LINESeedSansTH-Bold"),url(https://devsmithxdiprom-ops.github.io/hermes-training-skills/site/LINESeedSansTH_W_Bd.woff2);font-weight:600 900;font-display:swap}
+:root{--ink:#17143a;--mid:#5b5780;--line:#dcdaf0;--bg:#eeedf8;--deep:#2a2474;--main:#4a40d4;--glow:#35e0ea;--panel:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "LINE Seed Sans TH","Leelawadee UI",Thonburi,"Noto Sans Thai",sans-serif}
-main{width:min(1180px,92%);margin:auto;padding:32px 0 48px}
-h1{font-size:clamp(24px,3vw,36px);line-height:1.35;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 12px}p{margin:0}
-.top{display:flex;justify-content:space-between;align-items:start;gap:20px}.top p,.note{color:var(--mid);font-size:16px}
-button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--used);border-radius:6px;background:transparent;color:var(--used);cursor:pointer}
-button:hover,button[aria-pressed=true]{background:var(--used);color:#fff}
-:focus-visible{outline:3px solid #b34700;outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:36px 0}
-.big{font-size:clamp(76px,11vw,148px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.hero strong{font-size:24px;line-height:1.4}.sum{font-size:20px;margin-top:14px}
-#cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,1fr);gap:4px}
-#cal i{aspect-ratio:1;border-radius:3px;background:var(--idle);transition:background-color .25s}#cal i.u{background:var(--used)}#cal i.b{background:var(--back)}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:16px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
-.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 36px;padding:26px 0;border-block:1px solid var(--line)}
-.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}output{font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--used);cursor:pointer}
-input[type=number]{font:inherit;width:110px;min-height:44px;padding:4px 10px;border:1px solid var(--mid);border-radius:6px;background:#fff;color:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chips button{font-size:16px;padding:4px 12px}
-.money{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;padding:30px 0 0}
-ol,ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid var(--line)}ol li{display:grid;grid-template-columns:78px 1fr;gap:12px}
-ol b{font-size:15px;text-align:center;border-radius:4px;padding:2px 0;align-self:start;background:var(--idle)}ol b.Agent{background:var(--back)}ol b.คนตรวจ{background:var(--used);color:#fff}
-.sample{background:#ffe3a1;padding:2px 10px;border-radius:4px;font-size:16px;display:inline-block;margin-top:8px;color:var(--ink)!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Seed,"Leelawadee UI",Thonburi,"Noto Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1240px,94%);margin:auto;padding:30px 0 44px}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.35;margin:0}h2{font-size:20px;line-height:1.45;margin:0 0 16px}p{margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:22px}
+.sample{background:#ffdf8a;color:#3d2c00;padding:3px 14px;border-radius:99px;font-size:15px;display:inline-block}
+.panel{background:var(--panel);border-radius:22px;padding:28px 30px;min-width:0}
+.deep{background:var(--deep);color:#fff}
+.big{font-size:clamp(84px,12vw,176px);line-height:.98;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
 [hidden]{display:none!important}
-@media(max-width:800px){.hero,.ctl,.two{grid-template-columns:1fr;gap:26px}#cal{gap:2px}}
-@media print{button,input[type=range]{display:none}body{background:#fff;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;width:100%}.hero,.ctl,.two{padding:14px 0}.hero{grid-template-columns:2fr 3fr}.ctl{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.big{font-size:80px}section{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){#cal i{transition:none}}
+.top button{font:inherit;min-height:46px;padding:6px 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}.top button:hover{background:var(--main)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--mid);margin-top:4px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 48px;align-items:center;padding:40px 42px}
+.hero strong{font-size:24px;line-height:1.4}#lead{color:var(--glow)}.sum{font-size:19px;margin-top:12px;color:#d5d2f5}
+#cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(8,1fr);gap:5px}
+#cal i{aspect-ratio:1;border-radius:28%;background:#ffffff17;transition:background-color .3s,transform .3s}#cal i.u{background:#a59ff0}#cal i.b{background:var(--glow)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:16px}.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px;background:var(--c)}
+.hero .note{color:#c3bff0}.note{color:var(--mid);font-size:15px}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 44px;margin:16px 0}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}output{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--main)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--main) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--main) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:#fff;border:8px solid var(--main);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:8px solid var(--main)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=number]{font:inherit;font-weight:700;width:116px;min-height:46px;padding:4px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chips button{font:inherit;font-size:16px;min-height:44px;padding:4px 16px;border:0;border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color .2s}.chips button:hover{background:var(--line)}.chips button[aria-pressed=true]{background:var(--main);color:#fff}
+.money{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ol,ul{margin:0;padding:0;list-style:none}ol li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:8px 0;align-items:start}ul li{padding:7px 0}ul li+li{border-top:1px solid var(--line)}
+ol b{font-size:15px;text-align:center;border-radius:99px;padding:3px 0;background:var(--line)}ol b.Agent{background:var(--glow);color:#06363a}ol b.คนตรวจ{background:var(--main);color:#fff}
+@media(max-width:800px){.hero,.ctl,.two{grid-template-columns:1fr}.hero{padding:28px 24px}#cal{gap:2px}}
+@media print{.top button,input[type=range],.chips{display:none}body{background:#fff;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;width:100%}.panel{padding:14px 18px}.hero{grid-template-columns:2fr 3fr}.ctl{grid-template-columns:repeat(3,1fr);margin:8px 0}.two{grid-template-columns:1fr 1fr;gap:8px}.big{font-size:84px}.panel{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="app" hidden>
-<div class="top"><div><h1 id="task"></h1><p id="client"></p><p class="sample" id="sample" hidden>ข้อมูลสมมติสำหรับสาธิต</p></div><button type="button" id="print">พิมพ์ / PDF</button></div>
-<section class="hero"><div aria-live="polite"><strong id="lead"></strong><div class="big" id="big"></div><strong>ชั่วโมงต่อเดือน</strong><p class="sum" id="sum"></p></div>
-<div><div id="cal" role="img"></div><div class="key"><span style="--c:var(--back)" id="kb"></span><span style="--c:var(--used)" id="ku"></span><span style="--c:var(--idle)">เวลาทำงานอื่น</span></div><p class="note" id="scale"></p></div></section>
-<section class="ctl"><div><label for="v"><span id="vl"></span><output id="vo"></output></label><input type="range" id="v" min="0"><div class="chips" id="chips"></div></div>
+<div class="top"><div><h1 id="task"></h1><div class="meta"><p id="client"></p><p class="sample" id="sample" hidden>ข้อมูลสมมติสำหรับสาธิต</p></div></div><button type="button" id="print">พิมพ์ / PDF</button></div>
+<section class="hero panel deep"><div aria-live="polite"><strong id="lead"></strong><div class="big" id="big"></div><strong>ชั่วโมงต่อเดือน</strong><p class="sum" id="sum"></p></div>
+<div><div id="cal" role="img"></div><div class="key"><span style="--c:var(--glow)" id="kb"></span><span style="--c:#a59ff0" id="ku"></span><span style="--c:#ffffff30">เวลาทำงานอื่น</span></div><p class="note" id="scale"></p></div></section>
+<section class="ctl panel"><div><label for="v"><span id="vl"></span><output id="vo"></output></label><input type="range" id="v" min="0"><div class="chips" id="chips"></div></div>
 <div><label for="a">ตอนนี้ใช้เวลา<output id="ao"></output></label><input type="range" id="a" min="0" step="0.5"><p class="note" id="as"></p></div>
 <div><label for="b">หลังใช้ Agent รวมเวลาตรวจ<output id="bo"></output></label><input type="range" id="b" min="0" step="0.5"><p class="note" id="bs"></p></div>
 <div class="money"><label for="w">ค่าแรงต่อชั่วโมง (บาท)</label><input type="number" id="w" min="0" step="1" inputmode="decimal"><span id="baht"></span></div></section>
-<section class="two"><div><h2>ตอนนี้ทำอย่างไร</h2><ol id="s1"></ol></div><div><h2>ข้อเสนอเมื่อมี Agent ช่วย</h2><ol id="s2"></ol></div>
-<div id="cw"><h2>ต้องยืนยันก่อนเชื่อตัวเลข</h2><ul id="confirm"></ul></div><div id="nw"><h2>ทำอะไรต่อ</h2><ul id="next"></ul></div></section>
+<section class="two"><div class="panel"><h2>ตอนนี้ทำอย่างไร</h2><ol id="s1"></ol></div><div class="panel"><h2>ข้อเสนอเมื่อมี Agent ช่วย</h2><ol id="s2"></ol></div>
+<div class="panel" id="cw"><h2>ต้องยืนยันก่อนเชื่อตัวเลข</h2><ul id="confirm"></ul></div><div class="panel" id="nw"><h2>ทำอะไรต่อ</h2><ul id="next"></ul></div></section>
 </main><p id="err" style="padding:40px" hidden>ยังไม่มีข้อมูลในหน้านี้ ให้ Hermes สร้างไฟล์ใหม่ด้วย /client-page</p>
 <script>
 const D = "__DATA__";
@@ -73,6 +83,7 @@ else {
   }
   function draw() {
     const v = +$('v').value, a = +$('a').value, b = +$('b').value, old = v * days * a / 60, now = v * days * b / 60, back = old - now, n = Math.abs(back);
+    for (const id of ['v', 'a', 'b']) $(id).style.setProperty('--p', $(id).value / $(id).max * 100 + '%');
     $('vo').textContent = f(v) + ' ' + unit; $('ao').textContent = f(a, 2) + ' นาที'; $('bo').textContent = f(b, 2) + ' นาที';
     $('lead').textContent = back < 0 ? 'ใช้เวลาเพิ่ม' : num(A.minutes) || b !== a ? 'ได้เวลาคืนประมาณ' : 'ลองลากเวลาหลังใช้';
     $('big').textContent = f(n);
