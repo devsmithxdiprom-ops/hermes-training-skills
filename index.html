@@ -11,7 +11,8 @@
 <section><h2>วิธีติดตั้ง</h2><ol>
 <li>กด <b>ติดตั้งใน Hermes</b> ถ้าเบราว์เซอร์ขออนุญาตเปิดแอป ให้กดอนุญาต</li>
 <li>ตรวจชื่อ Skill ใน Hermes แล้วกด <b>Install</b></li>
-<li>เมื่อติดตั้งเสร็จ ให้เปิดแชตใหม่ พิมพ์ <code>/</code> แล้วเลือกชื่อ Skill</li></ol></section>
+<li>เมื่อติดตั้งเสร็จ ให้เปิดแชตใหม่ พิมพ์ <code>/</code> แล้วเลือกชื่อ Skill</li></ol>
+<p><a class="btn" href="examples.html">ดูตัวอย่างข้อความสำหรับลองแต่ละ Skill</a></p></section>
 <section aria-label="รายการ Skill">
 <div class="skill"><div><h3>จัดบันทึกหน้างาน <code>/site-notes</code></h3><p>แยกสิ่งที่เห็น ฟังมา และสันนิษฐาน พร้อมคำถามที่ต้องถามเพิ่ม</p><small><a href="site-notes/SKILL.md" target="_blank" rel="noopener">ดูไฟล์ก่อนติดตั้ง</a></small></div>
 <a class="btn" href="hermes://skill/install?identifier=https%3A%2F%2Fdevsmithxdiprom-ops.github.io%2Fhermes-training-skills%2Findex.json%23site-notes">ติดตั้งใน Hermes</a></div>
@@ -34,6 +35,7 @@
 </section>
 <section><details><summary>ถ้าปุ่มไม่เปิด Hermes ให้ติดตั้งผ่าน Terminal</summary>
 <p>เปิด Terminal บน Mac หรือ PowerShell บน Windows วางคำสั่งนี้แล้วกด Enter จะติดตั้งครบทั้ง 9 ตัว</p>
+<p>บน Windows ให้เปิด PowerShell แบบปกติ อย่าเลือก Run as administrator เพราะ Hermes จะมองไม่เห็น Skill และขึ้นว่า Unknown command</p>
 <pre id="cmds">hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#site-notes&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#pick-task&quot; --yes
 hermes skills install &quot;https://devsmithxdiprom-ops.github.io/hermes-training-skills/index.json#time-study&quot; --yes

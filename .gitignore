@@ -45,6 +45,9 @@
 !/handover-note/SKILL.md
 !/handover-note/templates/handover.md
 !/index.html
+!/examples.html
+!/site/orders.csv
+!/site/production.csv
 !/index.json
 !/.nojekyll
 !/site/Field-Skills.zip

@@ -26,6 +26,10 @@
 
 กดติดตั้งเข้า Hermes Desktop ได้ที่ https://devsmithxdiprom-ops.github.io/hermes-training-skills/
 
+คัดลอกข้อความตัวอย่างของทั้ง 9 Skill ได้ที่ https://devsmithxdiprom-ops.github.io/hermes-training-skills/examples.html
+
+บน Windows ให้ติดตั้งจาก PowerShell แบบปกติ อย่าใช้ Run as administrator เพราะ Hermes จะมองไม่เห็น Skill
+
 หรือติดตั้งผ่าน Terminal ทีละตัวโดยเปลี่ยนชื่อท้ายคำสั่ง
 
     hermes skills install devsmithxdiprom-ops/hermes-training-skills/site-notes --yes
