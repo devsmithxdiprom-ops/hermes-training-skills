@@ -389,16 +389,26 @@ def cmd_monitor():
     print("sha256:", digest)
 
 
+def hermes_home():
+    """Where Hermes keeps skills and scripts: HERMES_HOME, else %LOCALAPPDATA%\\hermes on Windows, else ~/.hermes."""
+    custom = os.environ.get("HERMES_HOME", "").strip()
+    if custom:
+        return Path(os.path.expanduser(os.path.expandvars(custom)))
+    if os.name == "nt":
+        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "hermes"
+    return Path.home() / ".hermes"
+
+
 MONITOR = '''"""Cron monitor for the Factory Lab practice: prints a stable lot summary from the database."""
 from pathlib import Path
 import runpy, sys
 sys.argv = ["lab_practice.py", "monitor"]
-runpy.run_path(str(Path.home() / ".hermes" / "skills" / "factory-lab-practice" / "scripts" / "lab_practice.py"), run_name="__main__")
+runpy.run_path(str(Path(__file__).resolve().parents[1] / "skills" / "factory-lab-practice" / "scripts" / "lab_practice.py"), run_name="__main__")
 '''
 
 
 def cmd_setup():
-    target = Path.home() / ".hermes" / "scripts" / "factory_lab_monitor.py"
+    target = hermes_home() / "scripts" / "factory_lab_monitor.py"
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.is_file() or target.read_text(encoding="utf-8") != MONITOR:
         target.write_text(MONITOR, encoding="utf-8")

@@ -9,9 +9,9 @@ Skill นี้ใช้ได้ทั้ง Windows และ Mac ในโป
 
 ตอบเป็นภาษาไทยเท่านั้น ใช้ Terminal รันคำสั่งด้านล่างโดยตรง Windows ใช้ `python` หรือ `py` แทน `python3` ได้ ถ้าเครื่องไม่มีคำสั่ง `python3`
 
-    python3 ~/.hermes/skills/factory-lab-practice/scripts/lab_practice.py <คำสั่ง>
+    python3 "${HERMES_SKILL_DIR}/scripts/lab_practice.py" <คำสั่ง>
 
-(บน Windows พาธนี้คือ `%USERPROFILE%\.hermes\skills\factory-lab-practice\scripts\lab_practice.py`)
+(ถ้าพาธด้านบนยังเป็นตัวแปร ให้ใช้ `%LOCALAPPDATA%\hermes\skills\factory-lab-practice\scripts\lab_practice.py` บน Windows หรือ `~/.hermes/skills/factory-lab-practice/scripts/lab_practice.py` บน Mac)
 
 ## วิเคราะห์ (อ่านอย่างเดียว)
 
@@ -33,7 +33,7 @@ Skill นี้ใช้ได้ทั้ง Windows และ Mac ในโป
 1. เขียนข้อความแจ้งเตือนภาษาไทย 1–2 ประโยค ไม่เกิน 200 ตัวอักษร ระบุล็อต แหล่ง อัตราของเสียของล็อตนั้นเทียบกับล็อตอื่นรวม โดยคัดตัวเลขจากบรรทัด “ผิดปกติ:” ตามต้นฉบับ แล้วบอกสิ่งที่ควรตรวจ ห้ามสรุปสาเหตุเกินหลักฐาน
 2. รันครั้งเดียว โดยแทน LOT ด้วยชื่อล็อต (เช่น D หรือ P1)
 
-       python3 ~/.hermes/skills/factory-lab-practice/scripts/lab_practice.py alert LOT "ข้อความแจ้งเตือน" --hold
+       python3 "${HERMES_SKILL_DIR}/scripts/lab_practice.py" alert LOT "ข้อความแจ้งเตือน" --hold
 
    `--hold` คือขอกักล็อตไว้ตรวจ ต้องรอผู้สอนอนุมัติ Hermes กักล็อตเองไม่ได้
 3. ถ้าสคริปต์พิมพ์คำสั่งอนุมัติ ให้คัดลอกผลลัพธ์ทั้งหมดตามต้นฉบับ รวมสองบรรทัด “อนุมัติกักล็อต …” และ “ปฏิเสธกักล็อต …”
@@ -50,9 +50,10 @@ Skill นี้ใช้ได้ทั้ง Windows และ Mac ในโป
    - schedule: every 1m
    - monitor: factory_lab_monitor.py
    - skills: ["factory-lab-practice"]
-   - deliver: local (หรือคงปลายทาง Telegram เดิมถ้าตั้งไว้แล้ว)
-   - prompt: ข้อมูลล็อตเปลี่ยน ให้รัน check ถ้ามีล็อตผิดปกติที่สถานะยังเป็น “ปกติ” ให้รัน alert พร้อม --hold ถ้าไม่มีคำขอใหม่ให้ตอบ [SILENT] เท่านั้น
-3. ตอบสั้น ๆ ว่าเริ่มเฝ้าแล้ว ตรวจทุก 1 นาที
+   - deliver: telegram ถ้าเครื่องนี้เชื่อม Telegram แล้ว ถ้ายังไม่ได้เชื่อมให้ใช้ local ตรวจได้จากบรรทัด Platforms ของคำสั่ง `hermes status`
+   - prompt: ข้อมูลล็อตเปลี่ยน ให้รัน check ถ้ามีล็อตผิดปกติที่สถานะยังเป็น “ปกติ” ให้รัน alert พร้อม --hold ถ้าส่งคำขอสำเร็จ ให้ตอบข้อความแจ้งเตือนนั้นตามด้วยคำสั่งอนุมัติและปฏิเสธสองบรรทัดที่สคริปต์พิมพ์ ถ้าไม่มีคำขอใหม่ให้ตอบ [SILENT] เท่านั้น
+3. แม้ว่างานเดิมจะทำงานอยู่แล้ว ถ้า deliver ยังเป็น local แต่ตอนนี้เชื่อม Telegram แล้ว ให้แก้ deliver ของงานเดิมเป็น telegram ห้ามสร้างงานใหม่
+4. ตอบสั้น ๆ ว่าเริ่มเฝ้าแล้ว ตรวจทุก 1 นาที และแจ้งเตือนจะไปที่ใด ถ้าใช้ local ให้บอกว่าต้องดูแจ้งเตือนในเมนู “แจ้งเตือน Hermes & การอนุมัติ” บนหน้าเว็บโรงงาน
 
 หยุดเฝ้า: cronjob action=list หางานชื่อ factory-lab-watch แล้ว action=pause
 

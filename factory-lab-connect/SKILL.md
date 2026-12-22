@@ -9,9 +9,9 @@ Skill นี้เป็นเครื่องมือขนส่งข้�
 
 ตอบเป็นภาษาไทย ใช้ Terminal รันคำสั่งโดยตรง Windows ใช้ `python` หรือ `py` แทน `python3` ได้
 
-    python3 ~/.hermes/skills/factory-lab-connect/scripts/lab_connect.py <คำสั่ง>
+    python3 "${HERMES_SKILL_DIR}/scripts/lab_connect.py" <คำสั่ง>
 
-(บน Windows พาธนี้คือ `%USERPROFILE%\.hermes\skills\factory-lab-connect\scripts\lab_connect.py`)
+(ถ้าพาธด้านบนยังเป็นตัวแปร ให้ใช้ `%LOCALAPPDATA%\hermes\skills\factory-lab-connect\scripts\lab_connect.py` บน Windows หรือ `~/.hermes/skills/factory-lab-connect/scripts/lab_connect.py` บน Mac)
 
 `<scenario>` คือ `plastic` (โจทย์ A) `food` (โจทย์ B) หรือ `furniture` (โจทย์ C) ใช้ได้เพียงสามค่านี้
 
@@ -41,9 +41,10 @@ Skill นี้เป็นเครื่องมือขนส่งข้�
     lab_connect.py setup <scenario>
     lab_connect.py monitor <scenario>
 
-- `setup` สร้างสคริปต์ `factory_lab_monitor_<scenario>.py` ใน `~/.hermes/scripts` และทดสอบการเชื่อมต่อ
+- `setup` สร้างสคริปต์ `factory_lab_monitor_<scenario>.py` ในโฟลเดอร์ `scripts` ของ Hermes และทดสอบการเชื่อมต่อ
 - `monitor` พิมพ์สแนปช็อตแบบกำหนดแน่นอน (JSON ที่ตัดค่าเวลาที่เปลี่ยนทุกครั้งออกและไม่สนลำดับแถว) Hermes จะปลุก Agent เฉพาะเมื่อผลเปลี่ยน ซึ่งแปลว่ามีข้อมูลเปลี่ยนจริง
 - ผู้เรียนเป็นผู้กำหนดเอง ว่าตอนที่ Agent ถูกปลุกให้ตรวจอะไร ใช้เกณฑ์อะไร และเมื่อไรจะส่งแจ้งเตือน ตามที่เขียนไว้ใน prompt ของ routine
+- ตอนสร้าง Routine ให้ตั้ง deliver เป็น telegram ถ้าเครื่องนี้เชื่อม Telegram แล้ว (ดูบรรทัด Platforms ของคำสั่ง `hermes status`) ถ้ายังไม่ได้เชื่อมให้ใช้ local และบอกผู้เรียนว่าแจ้งเตือนจะเห็นเฉพาะบนหน้าเว็บโรงงาน
 - ถ้าไม่มีเหตุตามเกณฑ์ของผู้เรียน ให้ตอบ [SILENT] เท่านั้น
 
 ## ขอบเขตและความปลอดภัย

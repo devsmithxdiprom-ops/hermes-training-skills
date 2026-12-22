@@ -29,9 +29,11 @@ description: "ส่งผลวิเคราะห์ของคุณให
 - check วิธีคำนวณ 1 ตัวอย่างจากสัปดาห์ที่ตรวจแล้ว
 - next สิ่งที่ควรตรวจสอบเพิ่มเติม
 
+ถ้าพาธในคำสั่งยังมีชื่อตัวแปรอยู่ ให้แทนส่วนที่เป็นตัวแปรด้วยโฟลเดอร์จริงของ Skill นี้ บน Windows ใช้ `python` หรือ `py -3` แทน `python3`
+
 ใช้ Terminal รันคำสั่งนี้ครั้งเดียว แทน ROOM ด้วยรหัสกลุ่ม และใส่ JSON ระหว่างบรรทัด heredoc ห้ามใส่ชื่อเล่นในบรรทัดคำสั่ง
 
-    python3 ~/.hermes/skills/submit-report/scripts/submit.py draft ROOM <<'END_JSON'
+    python3 "${HERMES_SKILL_DIR}/scripts/submit.py" draft ROOM <<'END_JSON'
     {"name":"...","finding":"...","check":"...","next":"..."}
     END_JSON
 
@@ -42,7 +44,7 @@ description: "ส่งผลวิเคราะห์ของคุณให
 
 เฉพาะเมื่อผู้ใช้พิมพ์ “ยืนยัน” ในข้อความถัดไปหลังจากสร้างร่างสำเร็จ ให้รันคำสั่งนี้ครั้งเดียว โดยแทน DRAFT_ID ด้วยรหัสร่าง 16 ตัวอักษร
 
-    python3 ~/.hermes/skills/submit-report/scripts/submit.py send DRAFT_ID
+    python3 "${HERMES_SKILL_DIR}/scripts/submit.py" send DRAFT_ID
 
 ถ้าผู้ใช้ยกเลิกหรือขอแก้ ให้รันคำสั่งเดียวกันโดยเปลี่ยน send เป็น cancel ถ้าขอแก้ให้กลับไปขั้นที่ 1 ด้วยข้อมูลที่ปรับแก้แล้ว
 รายงาน HTTP เวลา และจำนวนครั้งที่เหลือตามผลจริงของสคริปต์เท่านั้น หากคำสั่งผิดพลาดให้หยุดและแจ้งสาเหตุ ห้ามลองส่งซ้ำ ห้ามสร้างคำสั่ง curl เอง ห้ามเปลี่ยนปลายทาง

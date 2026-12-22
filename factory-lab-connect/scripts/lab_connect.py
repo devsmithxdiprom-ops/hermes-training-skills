@@ -167,16 +167,26 @@ def cmd_monitor(scenario):
     print(json.dumps(digest_of(scenario, fetch_state(scenario)), ensure_ascii=False, indent=2, sort_keys=True))
 
 
+def hermes_home():
+    """Where Hermes keeps skills and scripts: HERMES_HOME, else %LOCALAPPDATA%\\hermes on Windows, else ~/.hermes."""
+    custom = os.environ.get("HERMES_HOME", "").strip()
+    if custom:
+        return Path(os.path.expanduser(os.path.expandvars(custom)))
+    if os.name == "nt":
+        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "hermes"
+    return Path.home() / ".hermes"
+
+
 MONITOR = '''"""Cron monitor for Factory Lab ({scenario}): prints a deterministic digest of the live state."""
 from pathlib import Path
 import runpy, sys
 sys.argv = ["lab_connect.py", "monitor", "{scenario}"]
-runpy.run_path(str(Path.home() / ".hermes" / "skills" / "factory-lab-connect" / "scripts" / "lab_connect.py"), run_name="__main__")
+runpy.run_path(str(Path(__file__).resolve().parents[1] / "skills" / "factory-lab-connect" / "scripts" / "lab_connect.py"), run_name="__main__")
 '''
 
 
 def cmd_setup(scenario):
-    target = Path.home() / ".hermes" / "scripts" / f"factory_lab_monitor_{scenario}.py"
+    target = hermes_home() / "scripts" / f"factory_lab_monitor_{scenario}.py"
     target.parent.mkdir(parents=True, exist_ok=True)
     text = MONITOR.format(scenario=scenario)
     if not target.is_file() or target.read_text(encoding="utf-8") != text:
